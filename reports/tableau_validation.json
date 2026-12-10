@@ -1,0 +1,33 @@
+{
+  "verified_on": "2026-12-10",
+  "application": "Tableau Desktop 2026.2.1 for Apple silicon",
+  "export_method": "File > Print > Active sheet > PDF > Save as PDF",
+  "pdf_pages": 1,
+  "visual_review": "All four charts, full legend, axes, source and reporting-vintage notes inspected in the rendered PDF.",
+  "interaction_checks": {
+    "revenue_all": {
+      "marks": 12,
+      "sum_vnd_bn": 24411
+    },
+    "revenue_excluding_2025": {
+      "marks": 8,
+      "sum_vnd_bn": 15318
+    },
+    "revenue_2025_only_prior_layout_revision": {
+      "marks": 4,
+      "sum_vnd_bn": 9093
+    },
+    "unaffected_panel_marks": {
+      "growth": 8,
+      "margin": 12,
+      "forecast": 6
+    },
+    "year_filter_restored": "All"
+  },
+  "sha256": {
+    "tableau/FPT_revenue.twb": "e28aae77bc874350a403f717ed173f0be665c51ace69a860ef46cba871109e42",
+    "tableau/Data/dashboard_data.csv": "663da16aba64d83e446fe3d08ab01943492f293db11c1a824242206eccf87318",
+    "reports/FPT_dashboard.pdf": "270e2929b22b90f463019134936b69f7a21b57029451d79c60ac4492772bb149",
+    "reports/figures/tableau_native_preview.png": "18a2ade3ac23692dd296ff4578a5376674dbc8133e242056d48b66c96dd591ff"
+  }
+}

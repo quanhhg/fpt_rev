@@ -3,6 +3,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 import json
 import os
+from tableau_status import native_export_status
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -24,6 +25,7 @@ def build():
     if not path.exists():
         raise FileNotFoundError('Run scripts/analyze.py before building the guide')
     results = json.loads(path.read_text())
+    native_status = native_export_status(ROOT)
     h, m, qa = results['headline'], results['metrics'], results['qa']
     styles = getSampleStyleSheet()
     styles.add(ParagraphStyle(name='GuideTitle', fontName='Helvetica-Bold', fontSize=29, leading=35, textColor=INK, spaceAfter=20))
@@ -242,15 +244,15 @@ def build():
     p('When the dataset expands, profile the real run before optimizing further. Keep financial results and forecast comparisons identical when replacing an implementation.')
 
     title(14, 'Use Tableau and print the dashboard')
-    step(1, 'Run the pipeline, then open tableau/FPT_revenue.twbx in Tableau Desktop. The package includes its CSV. Treat this generated workbook as a draft pending native visual validation; see tableau/README.md for the recorded checks.')
+    step(1, 'Run the pipeline, then open tableau/FPT_revenue.twbx in Tableau Desktop. The package includes its CSV. Use Window > FPT revenue investigation, or click its dashboard tab. The delivered workbook was opened and printed in Tableau Desktop 2026.2 on 10 December 2026.')
     step(2, 'If Tableau requests a source location, reconnect to tableau/Data/dashboard_data.csv. This long-format file has Period and Metric as text dimensions, Year as an integer dimension, and Value as a numeric measure. Period contains labels such as 2025 Q2; it is not a date field.')
-    step(3, 'Open the FPT revenue investigation dashboard. Read Quarterly revenue and Year over year growth together, then inspect Profitability and Historical forecast. The generated Year selector is scoped to revenue only; other panels retain full context. Each worksheet has its own Year filter. Verify this behavior in Tableau.')
+    step(3, 'Read Quarterly revenue and Year over year growth together, then inspect Profitability and Historical forecast. The Year selector affects revenue only. Open it and check or uncheck years; the other panels retain full context. Excluding 2025 leaves eight revenue marks totaling 15,318 VND billion. Reset All before printing.')
     step(4, 'Hover over a revenue mark and compare its Value with domestic_revenue in data/processed/quarterly.csv for the same Period. Monetary metrics use VND billion; growth and margin metrics use percent. Check that actuals and forecasts appear at 2025 Q3 and 2025 Q4, then return Year to all values before printing.')
-    step(5, 'For a native Tableau PDF, use the application\'s Print or Print to PDF command, select the dashboard, and choose an orientation and paper size that preserve the entire view. On macOS, the print dialog\'s PDF menu can save a PDF file.')
-    step(6, 'Inspect the saved PDF for complete titles, axes, legends, units and chart edges. Save a successful native print as reports/FPT_dashboard.pdf and update tableau/README.md with the observed results.')
+    step(5, 'On macOS, select File > Print, then Active sheet in the Tableau print options. Choose PDF > Save as PDF. Set the destination to the repository reports folder and the filename to FPT_dashboard.pdf. The delivered export is one landscape A4 page.')
+    step(6, 'Inspect the saved PDF for complete titles, axes, legends, units and chart edges. Baseline means the same-quarter-last-year forecast; Selected means the validation-selected growth adjustment. Their lines nearly overlap because the estimates differ by only about 5-8 VND billion; see the table on page 12.')
     p('Refreshing the data', 'GuideH2')
-    p('Regenerate the processed CSV through the Python workflow first. Rebuild the Tableau package, open the refreshed workbook and repeat the value spot-check. Tableau\'s display layer should receive the same calculations used by the notebook and guide.')
-    p('Delivery status: the latest Tableau log records a successful workbook load, but the rendered dashboard, filter behavior and native PDF export remain unverified. Application automation returned a blank view. No native FPT_dashboard.pdf is delivered. The visually verified reports/FPT_dashboard_portable.pdf is a one-page Python-rendered companion, rebuilt automatically by the pipeline. A separate native print will not be overwritten.')
+    p('The Python workflow rebuilds the data and workbook. Native printing is a separate Tableau Desktop step. reports/tableau_validation.json records the verified workbook, data, PDF and preview hashes; the build manifest flags changed inputs. Update that record only after repeating native checks, not merely to suppress a mismatch.')
+    p(('Current delivery: the native Tableau PDF matches the verified workbook and data. The four rendered charts, full legend and source notes were visually inspected. ' if native_status['current'] else 'Current delivery: native export needs re-verification because the workbook, data or export has changed. ') + 'The Python-rendered FPT_dashboard_portable.pdf remains a separate companion. See tableau/README.md for verification details.', 'GuideSmall')
 
     title(15, 'Turn results into action and maintain the case')
     table(['Finding or uncertainty','Next action','Evidence that changes the decision'],[
@@ -280,6 +282,20 @@ def build():
     p('The H1 2025 domestic PBT of 154 is directly reported in the issuer presentation. Its original publication day was not established, so the snapshot conservatively treats this fact as available on 10 December 2026, when it was verified. It contributes to retrospective profitability analysis. The revenue-only historical forecast uses the independently dated 17 July 2025 revenue release.')
     p('Q1 2025 domestic PBT of 24 uses a disclosed SSI table reproducing FPT figures. The source register identifies this secondary-source exception. The later annual-report revision and comparative product-ecosystem differences also remain documented in docs/sources.md.')
     p('The online audit uses at most four simultaneous downloads and records retrieval hashes. It checks registered documents. New periods, scanned tables, publication-date ambiguities and accounting changes require explicit source review before extending the historical case.', 'GuideSmall')
+
+    title(17, 'The verified Tableau dashboard')
+    p('This preview is rendered from the PDF exported through Tableau Desktop\'s native Print > PDF > Save as PDF workflow. The standalone landscape PDF is reports/FPT_dashboard.pdf; the image below is reduced to fit this guide.', 'GuideSmall')
+    preview = ROOT/'reports/figures/tableau_native_preview.png'
+    if preview.exists():
+        story.append(Image(str(preview), width=WIDTH, height=WIDTH*1190/1684))
+        story.append(Spacer(1,12))
+    p('Reading the dashboard', 'GuideH2')
+    p('Start with the revenue and growth panels to locate the Q2 weakness. Compare the profit-margin panel to assess recovery quality. The forecast panel shows how both estimates missed the year-end rebound. The footer keeps the original-release PBT basis and the short forecast evaluation visible.')
+    table(['Native check','Observed result'],[
+        ['Revenue, all years','12 marks; sum 24,411 VND billion.'],
+        ['Revenue, excluding 2025','8 marks; sum 15,318 VND billion. Reset to All before export.'],
+        ['Growth / margin / forecast','8 / 12 / 6 marks. Revenue filtering does not change their context.'],
+        ['PDF inspection','One landscape page; complete chart titles, full Actual / Baseline / Selected legend and source notes.']],[.4,.6])
 
     out = ROOT/'reports/FPT_project_guide.pdf'
     out.parent.mkdir(parents=True,exist_ok=True)

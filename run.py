@@ -36,6 +36,8 @@ def main():
     manifest={'raw_sha256':hashlib.sha256(sources.read_bytes()).hexdigest(),
               'elapsed_seconds':round(time.perf_counter()-started,3),
               'guide_pages':len(reader.pages),'notebook_executed':not args.skip_notebook}
+    from scripts.tableau_status import native_export_status
+    manifest['native_tableau_export'] = native_export_status(ROOT)
     (ROOT/'reports/build_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print('Analysis, figures, Tableau package and guide rebuilt. See reports/ and tableau/.')
 

@@ -22,7 +22,7 @@ def column(parent, name, datatype, role, kind):
     return element(parent,'column',name=f'[{name}]',datatype=datatype,role=role,type=kind)
 
 
-def workbook(long_data, out):
+def workbook(long_data, out, analysis):
     root = ET.Element('workbook', {'version':'10.5','source-platform':'mac','source-build':'10.5.0 (10500.18.0109.1050)','locale':'en_US',
                                   'xmlns:user':'http://www.tableausoftware.com/xml/user'})
     sources=element(root,'datasources')
@@ -39,7 +39,7 @@ def workbook(long_data, out):
     definitions=[('Quarterly revenue',['Domestic IT revenue'],'VND billion'),
                  ('Year over year growth',['Revenue growth'],'Percent'),
                  ('Profitability',['PBT margin'],'Percent'),
-                 ('Historical forecast',['Actual','Seasonal baseline','Selected forecast'],'VND billion')]
+                 ('Historical forecast',['Actual','Baseline','Selected'],'VND billion')]
     for name,metrics,unit in definitions:
         sheet=element(worksheets,'worksheet',name=name)
         title=element(element(element(sheet,'layout-options'),'title'),'formatted-text')
@@ -80,10 +80,17 @@ def workbook(long_data, out):
     element(dashboard,'size',minheight=900,minwidth=1400,maxheight=900,maxwidth=1400)
     zones=element(element(dashboard,'zones'),'zone',id=0,type_v2='layout-basic',x=0,y=0,w=100000,h=100000)
     element(zones,'zone',id=1,type_v2='title',x=1000,y=1000,w=97000,h=6500)
-    element(zones,'zone',id=2,type_v2='filter',name='Quarterly revenue',param=f'[{DS}].[none:Year:nk]',mode='checkdropdown',x=80000,y=8000,w=18000,h=7000)
-    element(zones,'zone',id=7,type_v2='color',name='Historical forecast',param=f'[{DS}].[none:Metric:nk]',pane_specification_id=0,leg_item_layout='horz',show_title='false',x=51000,y=9000,w=28000,h=6000)
+    element(zones,'zone',id=2,type_v2='filter',name='Quarterly revenue',param=f'[{DS}].[none:Year:nk]',mode='checkdropdown',x=1000,y=9000,w=18000,h=6500)
+    element(zones,'zone',id=7,type_v2='color',name='Historical forecast',param=f'[{DS}].[none:Metric:nk]',pane_specification_id=0,leg_item_layout='horz',show_title='false',x=51000,y=10000,w=47000,h=5500)
+    note=element(zones,'zone',id=8,type_v2='text',x=21000,y=9000,w=28000,h=6500)
+    element(element(note,'formatted-text'),'run','Year filters revenue only.\nForecasts nearly overlap; see the guide for values.',fontsize=10)
     for i,(name,metrics,unit) in enumerate(definitions):
-        element(zones,'zone',id=i+3,name=name,show_title='true',x=1000+(i%2)*49000,y=16000+(i//2)*40000,w=48000,h=38000)
+        element(zones,'zone',id=i+3,name=name,show_title='true',x=1000+(i%2)*49000,y=17000+(i//2)*37000,w=48000,h=35000)
+    footer=element(zones,'zone',id=9,type_v2='text',x=1000,y=92000,w=97000,h=6500)
+    element(element(footer,'formatted-text'),'run',
+            'Source: FPT original management releases, 2023-2025. PBT margin uses preliminary FY2025 PBT of VND 416bn (later revised to 440bn).\n'
+            f"Historical forecast: information available 17 July 2025; only two test quarters. H1 revenue declined {abs(analysis['headline']['h1_yoy_pct']):.2f}%; Q4 supplied {analysis['headline']['q4_share_h2_increase_pct']:.1f}% of the H2 increase.",
+            fontsize=10)
     # Tableau's regular worksheet interactions include tooltip inspection, selecting
     # marks, keep/exclude and worksheet year filters.
     windows=element(root,'windows',source_height=1000)
@@ -170,12 +177,12 @@ def main():
             if pd.notna(val):
                 records.append({'Period':row.period,'Year':int(row.year),'Metric':metric,'Value':val})
         if pd.notna(row.baseline_forecast):
-            for metric,col in [('Actual','domestic_revenue'),('Seasonal baseline','baseline_forecast'),('Selected forecast','selected_forecast')]:
+            for metric,col in [('Actual','domestic_revenue'),('Baseline','baseline_forecast'),('Selected','selected_forecast')]:
                 records.append({'Period':row.period,'Year':int(row.year),'Metric':metric,'Value':getattr(row,col)})
     out=ROOT/'tableau'
     out.mkdir(exist_ok=True)
     (ROOT/'reports/figures').mkdir(exist_ok=True)
-    workbook(pd.DataFrame(records),out)
+    workbook(pd.DataFrame(records),out,analysis)
     companion(data,analysis)
     print('Built tableau/FPT_revenue.twbx and reports/FPT_dashboard_portable.pdf. Native Tableau PDF is refreshed separately.')
 
