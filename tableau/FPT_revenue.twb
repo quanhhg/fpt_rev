@@ -1,0 +1,421 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook version="10.5" source-platform="mac" source-build="10.5.0 (10500.18.0109.1050)" locale="en_US" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <datasources>
+    <datasource name="fpt_data" caption="FPT quarterly analysis" inline="true" version="10.5">
+      <connection class="textscan" directory="Data" filename="dashboard_data.csv" password="" server="">
+        <relation name="dashboard_data.csv" table="[dashboard_data#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column name="Period" datatype="string" ordinal="0" />
+            <column name="Year" datatype="integer" ordinal="1" />
+            <column name="Metric" datatype="string" ordinal="2" />
+            <column name="Value" datatype="real" ordinal="3" />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled="yes" />
+      <column name="[Period]" datatype="string" role="dimension" type="nominal" />
+      <column name="[Year]" datatype="integer" role="dimension" type="nominal" />
+      <column name="[Metric]" datatype="string" role="dimension" type="nominal" />
+      <column name="[Value]" datatype="real" role="measure" type="quantitative" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Quarterly revenue">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize="14" bold="true">Quarterly revenue | VND billion</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="fpt_data" caption="FPT quarterly analysis" />
+          </datasources>
+          <datasource-dependencies datasource="fpt_data">
+            <column name="[Period]" datatype="string" role="dimension" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column name="[Year]" datatype="integer" role="dimension" type="nominal" />
+            <column-instance column="[Year]" derivation="None" name="[none:Year:nk]" pivot="key" type="nominal" />
+            <column name="[Metric]" datatype="string" role="dimension" type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot="key" type="nominal" />
+            <column name="[Value]" datatype="real" role="measure" type="quantitative" />
+            <column-instance column="[Value]" derivation="Sum" name="[sum:Value:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[fpt_data].[none:Metric:nk]">
+            <groupfilter function="union">
+              <groupfilter function="member" level="[none:Metric:nk]" member="&quot;Domestic IT revenue&quot;" />
+            </groupfilter>
+          </filter>
+          <filter class="categorical" column="[fpt_data].[none:Year:nk]">
+            <groupfilter function="level-members" level="[none:Year:nk]" />
+          </filter>
+          <slices>
+            <column>[fpt_data].[none:Metric:nk]</column>
+            <column>[fpt_data].[none:Year:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="axis">
+            <format attr="title" value="VND billion" field="[fpt_data].[sum:Value:qk]" scope="rows" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <color column="[fpt_data].[none:Metric:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[fpt_data].[sum:Value:qk]</rows>
+        <cols>[fpt_data].[none:Period:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Year over year growth">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize="14" bold="true">Year over year growth | Percent</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="fpt_data" caption="FPT quarterly analysis" />
+          </datasources>
+          <datasource-dependencies datasource="fpt_data">
+            <column name="[Period]" datatype="string" role="dimension" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column name="[Year]" datatype="integer" role="dimension" type="nominal" />
+            <column-instance column="[Year]" derivation="None" name="[none:Year:nk]" pivot="key" type="nominal" />
+            <column name="[Metric]" datatype="string" role="dimension" type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot="key" type="nominal" />
+            <column name="[Value]" datatype="real" role="measure" type="quantitative" />
+            <column-instance column="[Value]" derivation="Sum" name="[sum:Value:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[fpt_data].[none:Metric:nk]">
+            <groupfilter function="union">
+              <groupfilter function="member" level="[none:Metric:nk]" member="&quot;Revenue growth&quot;" />
+            </groupfilter>
+          </filter>
+          <filter class="categorical" column="[fpt_data].[none:Year:nk]">
+            <groupfilter function="level-members" level="[none:Year:nk]" />
+          </filter>
+          <slices>
+            <column>[fpt_data].[none:Metric:nk]</column>
+            <column>[fpt_data].[none:Year:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="axis">
+            <format attr="title" value="Percent" field="[fpt_data].[sum:Value:qk]" scope="rows" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[fpt_data].[none:Metric:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[fpt_data].[sum:Value:qk]</rows>
+        <cols>[fpt_data].[none:Period:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Profitability">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize="14" bold="true">Profitability | Percent</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="fpt_data" caption="FPT quarterly analysis" />
+          </datasources>
+          <datasource-dependencies datasource="fpt_data">
+            <column name="[Period]" datatype="string" role="dimension" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column name="[Year]" datatype="integer" role="dimension" type="nominal" />
+            <column-instance column="[Year]" derivation="None" name="[none:Year:nk]" pivot="key" type="nominal" />
+            <column name="[Metric]" datatype="string" role="dimension" type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot="key" type="nominal" />
+            <column name="[Value]" datatype="real" role="measure" type="quantitative" />
+            <column-instance column="[Value]" derivation="Sum" name="[sum:Value:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[fpt_data].[none:Metric:nk]">
+            <groupfilter function="union">
+              <groupfilter function="member" level="[none:Metric:nk]" member="&quot;PBT margin&quot;" />
+            </groupfilter>
+          </filter>
+          <filter class="categorical" column="[fpt_data].[none:Year:nk]">
+            <groupfilter function="level-members" level="[none:Year:nk]" />
+          </filter>
+          <slices>
+            <column>[fpt_data].[none:Metric:nk]</column>
+            <column>[fpt_data].[none:Year:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="axis">
+            <format attr="title" value="Percent" field="[fpt_data].[sum:Value:qk]" scope="rows" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <color column="[fpt_data].[none:Metric:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[fpt_data].[sum:Value:qk]</rows>
+        <cols>[fpt_data].[none:Period:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Historical forecast">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontsize="14" bold="true">Historical forecast | VND billion</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="fpt_data" caption="FPT quarterly analysis" />
+          </datasources>
+          <datasource-dependencies datasource="fpt_data">
+            <column name="[Period]" datatype="string" role="dimension" type="nominal" />
+            <column-instance column="[Period]" derivation="None" name="[none:Period:nk]" pivot="key" type="nominal" />
+            <column name="[Year]" datatype="integer" role="dimension" type="nominal" />
+            <column-instance column="[Year]" derivation="None" name="[none:Year:nk]" pivot="key" type="nominal" />
+            <column name="[Metric]" datatype="string" role="dimension" type="nominal" />
+            <column-instance column="[Metric]" derivation="None" name="[none:Metric:nk]" pivot="key" type="nominal" />
+            <column name="[Value]" datatype="real" role="measure" type="quantitative" />
+            <column-instance column="[Value]" derivation="Sum" name="[sum:Value:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <filter class="categorical" column="[fpt_data].[none:Metric:nk]">
+            <groupfilter function="union">
+              <groupfilter function="member" level="[none:Metric:nk]" member="&quot;Actual&quot;" />
+              <groupfilter function="member" level="[none:Metric:nk]" member="&quot;Seasonal baseline&quot;" />
+              <groupfilter function="member" level="[none:Metric:nk]" member="&quot;Selected forecast&quot;" />
+            </groupfilter>
+          </filter>
+          <filter class="categorical" column="[fpt_data].[none:Year:nk]">
+            <groupfilter function="level-members" level="[none:Year:nk]" />
+          </filter>
+          <slices>
+            <column>[fpt_data].[none:Metric:nk]</column>
+            <column>[fpt_data].[none:Year:nk]</column>
+          </slices>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="axis">
+            <format attr="title" value="VND billion" field="[fpt_data].[sum:Value:qk]" scope="rows" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Line" />
+            <encodings>
+              <color column="[fpt_data].[none:Metric:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[fpt_data].[sum:Value:qk]</rows>
+        <cols>[fpt_data].[none:Period:nk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="FPT revenue investigation">
+      <layout-options export-orientation="landscape" export-center-horz="true" export-center-vert="true">
+        <title>
+          <formatted-text>
+            <run fontsize="22" bold="true">FPT Domestic IT | dip and recovery</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <size minheight="900" minwidth="1400" maxheight="900" maxwidth="1400" />
+      <zones>
+        <zone id="0" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="1" type-v2="title" x="1000" y="1000" w="97000" h="6500" />
+          <zone id="2" type-v2="filter" name="Quarterly revenue" param="[fpt_data].[none:Year:nk]" mode="checkdropdown" x="80000" y="8000" w="18000" h="7000" />
+          <zone id="7" type-v2="color" name="Historical forecast" param="[fpt_data].[none:Metric:nk]" pane-specification-id="0" leg-item-layout="horz" show-title="false" x="51000" y="9000" w="28000" h="6000" />
+          <zone id="3" name="Quarterly revenue" show-title="true" x="1000" y="16000" w="48000" h="38000" />
+          <zone id="4" name="Year over year growth" show-title="true" x="50000" y="16000" w="48000" h="38000" />
+          <zone id="5" name="Profitability" show-title="true" x="1000" y="56000" w="48000" h="38000" />
+          <zone id="6" name="Historical forecast" show-title="true" x="50000" y="56000" w="48000" h="38000" />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height="1000">
+    <window class="worksheet" name="Quarterly revenue">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+        <edge name="right">
+          <strip size="160">
+            <card type="filter" param="[fpt_data].[none:Year:nk]" />
+            <card type="color" param="[fpt_data].[none:Metric:nk]" pane-specification-id="0" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+    </window>
+    <window class="worksheet" name="Year over year growth">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+        <edge name="right">
+          <strip size="160">
+            <card type="filter" param="[fpt_data].[none:Year:nk]" />
+            <card type="color" param="[fpt_data].[none:Metric:nk]" pane-specification-id="0" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+    </window>
+    <window class="worksheet" name="Profitability">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+        <edge name="right">
+          <strip size="160">
+            <card type="filter" param="[fpt_data].[none:Year:nk]" />
+            <card type="color" param="[fpt_data].[none:Metric:nk]" pane-specification-id="0" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+    </window>
+    <window class="worksheet" name="Historical forecast">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="2147483647">
+            <card type="title" />
+          </strip>
+        </edge>
+        <edge name="right">
+          <strip size="160">
+            <card type="filter" param="[fpt_data].[none:Year:nk]" />
+            <card type="color" param="[fpt_data].[none:Metric:nk]" pane-specification-id="0" />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type="entire-view" />
+      </viewpoint>
+    </window>
+    <window class="dashboard" name="FPT revenue investigation">
+      <viewpoints>
+        <viewpoint name="Quarterly revenue">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Year over year growth">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Profitability">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Historical forecast">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+      <active id="-1" />
+      <device-preview />
+    </window>
+  </windows>
+</workbook>

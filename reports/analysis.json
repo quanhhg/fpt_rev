@@ -1,0 +1,178 @@
+{
+  "headline": {
+    "h1_2024_revenue": 3504.0,
+    "h1_2025_revenue": 3459.0,
+    "h1_change_vnd_bn": -45.0,
+    "h1_yoy_pct": -1.2842465753424626,
+    "fy_yoy_pct": 11.474806914306734,
+    "h2_yoy_pct": 21.083172147001928,
+    "h1_2024_margin_pct": 4.480593607305936,
+    "h1_2025_margin_pct": 4.452153801676785,
+    "h1_pbt_change": -3.0,
+    "pbt_revenue_effect": -2.0098681670211125,
+    "pbt_margin_effect": -0.9901318329788967,
+    "group_growth_contribution_pp": -0.15338468879950917,
+    "q1_change_vnd_bn": 111.0,
+    "q2_change_vnd_bn": -156.0,
+    "q2_yoy_pct": -7.677165354330706,
+    "q2_two_year_change_pct": 19.64285714285714,
+    "q3_change_vnd_bn": 125.0,
+    "q4_change_vnd_bn": 856.0,
+    "q4_share_h2_increase_pct": 87.2579001019368,
+    "fy_2024_margin_pct": 5.639328184381513,
+    "fy_2025_margin_pct": 4.5749477620147365,
+    "annual_report_2025_pbt": 440.0,
+    "annual_report_2025_margin_pct": 4.838887055977125,
+    "made_h1_yoy_pct": 21.868365180467087
+  },
+  "questions": [
+    {
+      "question": "How large and concentrated was the dip?",
+      "answer": "H1 revenue changed by -45 billion VND (-1.28%). Q1 contributed +111 and Q2 -156 billion VND.",
+      "evidence": "Quarterly revenue reconciled to published H1 totals.",
+      "limitation": "Rounded management disclosures can differ from audited or restated figures."
+    },
+    {
+      "question": "Does the comparison period change the interpretation?",
+      "answer": "Q2 2025 revenue changed -7.7% versus Q2 2024 and +19.6% versus Q2 2023.",
+      "evidence": "Matching-quarter comparison across the three years.",
+      "limitation": "The two-year comparison provides scale context. It does not prove that a strong base caused the decline."
+    },
+    {
+      "question": "How much did Domestic IT weigh on group growth?",
+      "answer": "The domestic revenue change contributed -0.153 percentage points to H1 group revenue growth.",
+      "evidence": "Domestic absolute change divided by prior-year group revenue.",
+      "limitation": "This is an arithmetic contribution, not a causal estimate or total company decline."
+    },
+    {
+      "question": "Did all domestic offerings weaken?",
+      "answer": "Made-by-FPT H1 revenue grew 21.9% while total domestic revenue fell.",
+      "evidence": "Published selected product-ecosystem indicator.",
+      "limitation": "Comprehensive product/customer splits are unavailable. Do not subtract overlapping indicators without a scope reconciliation."
+    },
+    {
+      "question": "Did revenue recovery restore profitability?",
+      "answer": "Full-year revenue grew 11.5%. Reported Domestic IT PBT margin moved from 5.64% to 4.57%.",
+      "evidence": "FY PBT divided by FY revenue on the selected management-report basis.",
+      "limitation": "The later annual report gives PBT of 440 billion VND and margin of 4.84%. Margin change alone does not isolate pricing, project mix, investment costs or delivery efficiency."
+    },
+    {
+      "question": "How concentrated was the H2 rebound?",
+      "answer": "H2 revenue grew 21.1%. Q3 added 125 billion VND and Q4 added 856 billion VND versus the same quarters of 2024. Q4 supplied 87.3% of the H2 increase.",
+      "evidence": "Standalone Q3 and Q4 derived from the original cumulative releases.",
+      "limitation": "A year-end concentration is consistent with project timing but cannot identify individual contracts."
+    },
+    {
+      "question": "Which explanations fit the available evidence?",
+      "answer": "An external July 23 analyst report attributes the Q2 dip to large ERP and digitalization projects in the prior-year comparison period. Later FPT management commentary links FY profitability pressure to platform and AI infrastructure investment.",
+      "evidence": "See docs/driver_evidence.md for source links, publication timing and competing explanations.",
+      "limitation": "These attributions do not quantify causal contributions. Both are later than the July 17 forecast information cutoff."
+    },
+    {
+      "question": "Was the H2 recovery forecastable with the July information set?",
+      "answer": "The selected shrinkage factor was 0.50. H2 MAE was 484.3 billion VND versus 490.5 for the seasonal baseline.",
+      "evidence": "10 training quarters, 3 earlier validation origins, two H2 targets.",
+      "limitation": "Retrospective exercise designed with the recovery already known. Two target quarters cannot establish general predictive skill."
+    },
+    {
+      "question": "What can be established about investors, customers and output?",
+      "answer": "Profitability provides a shareholder-relevant financial measure. Public segment disclosures do not identify churn, customer outcomes or completed project output.",
+      "evidence": "Coverage audit of the selected public disclosures.",
+      "limitation": "Stock-market causal effects require a separate event study. New contracts are not completed delivery."
+    }
+  ],
+  "metrics": {
+    "cutoff": "2025-07-17",
+    "training_quarters": 10,
+    "selected_alpha": 0.5,
+    "recent_median_yoy": 0.005344722928201817,
+    "cv_origins": 3,
+    "cv_scores": [
+      {
+        "alpha": 0.0,
+        "mae_vnd_bn": 280.6666666666667
+      },
+      {
+        "alpha": 0.25,
+        "mae_vnd_bn": 274.51700504154576
+      },
+      {
+        "alpha": 0.5,
+        "mae_vnd_bn": 268.97081087042824
+      },
+      {
+        "alpha": 0.75,
+        "mae_vnd_bn": 281.62288297230924
+      },
+      {
+        "alpha": 1.0,
+        "mae_vnd_bn": 294.27495507419
+      }
+    ],
+    "baseline": {
+      "mae_vnd_bn": 490.5,
+      "wape_pct": 17.41214057507987,
+      "bias_vnd_bn": -490.5
+    },
+    "unshrunk_growth": {
+      "mae_vnd_bn": 478.0655021075386,
+      "wape_pct": 16.970731349220397,
+      "bias_vnd_bn": -478.0655021075386
+    },
+    "selected": {
+      "mae_vnd_bn": 484.2827510537694,
+      "wape_pct": 17.191435962150138,
+      "bias_vnd_bn": -484.2827510537694
+    },
+    "forecasts": [
+      {
+        "year": 2025,
+        "quarter": 3,
+        "period": "2025Q3",
+        "actual": 1917.0,
+        "baseline_forecast": 1792.0,
+        "trend_forecast": 1801.5777434873376,
+        "selected_forecast": 1796.7888717436688
+      },
+      {
+        "year": 2025,
+        "quarter": 4,
+        "period": "2025Q4",
+        "actual": 3717.0,
+        "baseline_forecast": 2861.0,
+        "trend_forecast": 2876.2912522975853,
+        "selected_forecast": 2868.6456261487924
+      }
+    ]
+  },
+  "forecasts": [
+    {
+      "year": 2025,
+      "quarter": 3,
+      "period": "2025Q3",
+      "actual": 1917.0,
+      "baseline_forecast": 1792.0,
+      "trend_forecast": 1801.5777434873376,
+      "selected_forecast": 1796.7888717436688
+    },
+    {
+      "year": 2025,
+      "quarter": 4,
+      "period": "2025Q4",
+      "actual": 3717.0,
+      "baseline_forecast": 2861.0,
+      "trend_forecast": 2876.2912522975853,
+      "selected_forecast": 2868.6456261487924
+    }
+  ],
+  "qa": {
+    "raw_rows": 58,
+    "quarterly_rows": 12,
+    "fully_reconciled_series_years": 14,
+    "missing_quarterly_facts": 3,
+    "missing_adjacent_input_facts": 1,
+    "duplicate_keys": 0,
+    "forecast_cutoff": "2025-07-17",
+    "checks_passed": true
+  }
+}

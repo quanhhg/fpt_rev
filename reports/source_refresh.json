@@ -1,0 +1,114 @@
+{
+  "checked_at_utc": "2026-12-10T08:19:30.544294+00:00",
+  "mode": "online",
+  "facts": 58,
+  "sources": 14,
+  "structural_checks": "passed",
+  "source_results": [
+    {
+      "source_id": "FPT2024H1",
+      "url": "https://fpt.com/en/news/first-6-months-of-2024-fpt-recorded-revenue-and-profit-before-tax-up-by-214-and-198-respectively",
+      "http_status": 200,
+      "sha256": "6dd385e78412468a03e4ea4870113568ad63b4fd924642c339ea2c1871ef78ea",
+      "bytes": 92701,
+      "status": "fetched"
+    },
+    {
+      "source_id": "FPT2024M9",
+      "url": "https://fpt.com/en/news/9-months-of-2024-fpt-reported-pre-tax-profit-of-vnd-8111-billion-reflecting-yoy-increases-of-198",
+      "http_status": 200,
+      "sha256": "bdd88c79c184cf4bf80b25d79f85dcc15ebd0ae47a23872ca95aabe523b6bcd7",
+      "bytes": 101077,
+      "status": "fetched"
+    },
+    {
+      "source_id": "FPT2024FY",
+      "url": "https://static2.vietstock.vn/vietstock/2025/1/24/20250124_20250124___fpt___tcbc_ket_qua_kinh_doanh_nam_2024_1.pdf",
+      "http_status": 200,
+      "sha256": "9c5c96266daf4d16f2c9f54d13ba700ebce290b75bb3923b3a303f4ac401e19d",
+      "bytes": 1143396,
+      "status": "fetched"
+    },
+    {
+      "source_id": "FPT2025Q1",
+      "url": "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2025/april/20250422---fpt---financial-performance-highlights-in-quarter-1-2025.pdf",
+      "status": "fetch_failed",
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2025/april/20250422---fpt---financial-performance-highlights-in-quarter-1-2025.pdf"
+    },
+    {
+      "source_id": "FPT2025H1",
+      "url": "https://fpt.com/en/news/fpt-recorded-profit-before-tax-of-vnd-6-166-billion-representing-year-on-year-growth-of-18-5",
+      "http_status": 200,
+      "sha256": "11f65faa0041b2d6e0c1c0d9abc968bb72adc5ee07e98072918e5bb5cce8d1e3",
+      "bytes": 105180,
+      "status": "fetched"
+    },
+    {
+      "source_id": "FPT2025M9",
+      "url": "https://fpt.com/en/news/fpt-recorded-profit-before-tax-of-vnd-9540-billion-up-176-year-on-year",
+      "http_status": 200,
+      "sha256": "6dca4da1c015f38b0e146200f2848fd30a04c1696818cf552cf6674c0b7c4369",
+      "bytes": 100851,
+      "status": "fetched"
+    },
+    {
+      "source_id": "FPT2025FY",
+      "url": "https://fpt.com/en/news/fpts-profit-before-tax-of-vnd-13039-billion-representing-yoy-growth-of-178",
+      "http_status": 200,
+      "sha256": "52a7104dc2a4d0cf56d25445bd304a45942651f86f0de07e0e1694a35a714dfc",
+      "bytes": 113264,
+      "status": "fetched"
+    },
+    {
+      "source_id": "FPT2024Q1",
+      "url": "https://financialfilings.com/filings/cong-ty-co-phan-fpt/earnings-release/2024/46868534/",
+      "status": "fetch_failed",
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://financialfilings.com/filings/cong-ty-co-phan-fpt/earnings-release/2024/46868534/"
+    },
+    {
+      "source_id": "FPT2023Q1",
+      "url": "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2023/april/20230419---fpt---financial-performance-highlights-for-quarter-1-2023.pdf",
+      "status": "fetch_failed",
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2023/april/20230419---fpt---financial-performance-highlights-for-quarter-1-2023.pdf"
+    },
+    {
+      "source_id": "FPT2023H1",
+      "url": "https://fpt.com.vn/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2023/july/20230713---fpt---financial-performance-highlights-in-quarter-2-2023.pdf",
+      "status": "fetch_failed",
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2023/july/20230713---fpt---financial-performance-highlights-in-quarter-2-2023.pdf"
+    },
+    {
+      "source_id": "FPT2023M9",
+      "url": "https://fpt.com/vi/tin-tuc/ket-qua-kinh-doanh-9-thang",
+      "http_status": 200,
+      "sha256": "4f491c2898130a727ee592fc7cb3a2d86c4ea6ac6800b754fa7f02fca2ab146a",
+      "bytes": 97449,
+      "status": "fetched"
+    },
+    {
+      "source_id": "FPT2023FY",
+      "url": "https://static2.vietstock.vn/vietstock/2024/1/22/20240122_fpt_240122_financial_performance_highlights_in_2023.pdf",
+      "http_status": 200,
+      "sha256": "e5f44545d6b320a894d24f12314b15fe84ff26c535ea3233f99e999af4247f0e",
+      "bytes": 910374,
+      "status": "fetched"
+    },
+    {
+      "source_id": "FPT2025H1TABLE",
+      "url": "https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2025/july/fpt_bc-kqkd-6m2025.pdf",
+      "status": "fetch_failed",
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://fpt.com/-/media/project/fpt-corporation/fpt/ir/information-disclosures/year-report/2025/july/fpt_bc-kqkd-6m2025.pdf"
+    },
+    {
+      "source_id": "FPT2025Q1PBT",
+      "url": "https://ftp2.ssi.com.vn/Customers/GDDT/Analyst_Report/Company_Note/FPT_2025.04.23_SSIResearch.pdf",
+      "http_status": 200,
+      "sha256": "dcea0d176b707a4fb745557abac79681155f6455185812ccc276c06e636938fc",
+      "bytes": 164335,
+      "status": "fetched"
+    }
+  ],
+  "matched_facts": 28,
+  "review_required_facts": 30,
+  "all_selected_facts_matched": false
+}
