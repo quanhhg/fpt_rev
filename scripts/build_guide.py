@@ -253,7 +253,8 @@ def build():
     step(6, 'Inspect the saved PDF for complete titles, axes, legends, units and chart edges. Baseline means the same-quarter-last-year forecast; Selected means the validation-selected growth adjustment. Their lines nearly overlap because the estimates differ by only about 5-8 VND billion; see the table on page 12.')
     p('Refreshing the data', 'GuideH2')
     p('The Python workflow rebuilds the data and workbook. Native printing is a separate Tableau Desktop step. reports/tableau_validation.json records the verified workbook, data, PDF and preview hashes; the build manifest flags changed inputs. Update that record only after repeating native checks, not merely to suppress a mismatch.')
-    p(('Current delivery: the native Tableau PDF matches the verified workbook and data. The four rendered charts, full legend and source notes were visually inspected. ' if native_status['current'] else 'Current delivery: native export needs re-verification because the workbook, data or export has changed. ') + 'The Python-rendered FPT_dashboard_portable.pdf remains a separate companion. See tableau/README.md for verification details.', 'GuideSmall')
+    export_status = native_status['reason'].rstrip('.')
+    p(f'{export_status}. The build also generates FPT_dashboard_portable.pdf. See tableau/README.md for verification details.', 'GuideSmall')
 
     title(15, 'Turn results into action and maintain the case')
     table(['Finding or uncertainty','Next action','Evidence that changes the decision'],[
@@ -261,7 +262,7 @@ def build():
         ['Revenue and margin recovery differ','Review project gross margins, mix and investment costs with finance and business-unit leaders.','A cost reconciliation identifies whether pressure is planned investment, pricing or execution.'],
         ['Forecast evidence is limited','Track a simple seasonal benchmark and record each future forecast before the outcome arrives.','Repeated gains across independent periods would justify a more elaborate model.']],[.29,.36,.35])
     p('Maintenance sequence', 'GuideH2')
-    p('Add newly verified facts with source and publication dates. Review changed reporting definitions and revisions. Run the workflow and regression checks. Compare the updated findings, notebook and dashboard. Inspect every revised PDF page. Commit only the intended source, code and generated deliverables.')
+    p('Add newly verified facts with source and publication dates. Review changed reporting definitions and revisions. Run the workflow and regression checks. Compare the updated findings, notebook and dashboard. Inspect every revised PDF page. Keep the PDFs as local outputs. Commit the relevant source, code and other project files.')
     p('Sources and further reading', 'GuideH2')
     source('FPT investor relations and earnings reports','https://fpt.com/en/ir')
     source('FPT H1 2025 disclosure','https://fpt.com/en/news/fpt-recorded-profit-before-tax-of-vnd-6-166-billion-representing-year-on-year-growth-of-18-5')

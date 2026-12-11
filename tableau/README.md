@@ -1,9 +1,9 @@
 # Tableau dashboard - native export verified
 
-`FPT_revenue.twbx` includes the CSV and four Tableau worksheets. The genuine
-Tableau PDF is [reports/FPT_dashboard.pdf](../reports/FPT_dashboard.pdf).
-The [project guide](../reports/FPT_project_guide.pdf) includes the detailed steps
-and a preview of that export. Verification date: **10 December 2026**.
+`FPT_revenue.twbx` includes the CSV and four Tableau worksheets. To make a local
+native PDF, follow the export steps below. Running `python run.py` from the
+repository root generates `reports/FPT_project_guide.pdf` with detailed steps
+and a preview of the export verified on **10 December 2026**.
 
 ## Open and use
 
@@ -43,7 +43,8 @@ and reporting-vintage/source notes are present without clipping.
 
 `reports/tableau_validation.json` records the checks and SHA-256 hashes of the
 verified workbook XML, CSV, native PDF and preview. `reports/build_manifest.json`
-reports whether those artifacts still match after a rebuild. ZIP timestamps do
+reports whether those artifacts still match after a rebuild. On a fresh clone,
+the manifest reports the native PDF as unavailable locally. ZIP timestamps do
 not enter this comparison.
 
 ## Rebuild and export again

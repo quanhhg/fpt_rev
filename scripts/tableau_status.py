@@ -15,7 +15,12 @@ def native_export_status(root):
         path = root / name
         if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             mismatches.append(name)
+    native_pdf = 'reports/FPT_dashboard.pdf'
+    if not mismatches:
+        reason = 'Native export matches the checked workbook and data'
+    elif mismatches == [native_pdf] and not (root / native_pdf).exists():
+        reason = 'Native Tableau PDF is unavailable locally. Export it from Tableau Desktop.'
+    else:
+        reason = 'Reopen the workbook in Tableau and repeat native export and verification'
     return {'current': not mismatches, 'verified_on': record['verified_on'],
-            'mismatched_files': mismatches,
-            'reason': 'Native export matches the checked workbook and data' if not mismatches
-                      else 'Reopen the workbook in Tableau and repeat native export and verification'}
+            'mismatched_files': mismatches, 'reason': reason}

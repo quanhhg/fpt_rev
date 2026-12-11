@@ -5,3 +5,4 @@ __pycache__/
 work/
 *.log
 *.twbr
+*.[pP][dD][fF]
