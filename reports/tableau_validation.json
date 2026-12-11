@@ -29,5 +29,6 @@
     "tableau/Data/dashboard_data.csv": "663da16aba64d83e446fe3d08ab01943492f293db11c1a824242206eccf87318",
     "reports/FPT_dashboard.pdf": "270e2929b22b90f463019134936b69f7a21b57029451d79c60ac4492772bb149",
     "reports/figures/tableau_native_preview.png": "18a2ade3ac23692dd296ff4578a5376674dbc8133e242056d48b66c96dd591ff"
-  }
+  },
+  "dashboard_values_sha256": "263206a1bd8c2ab7e9c95c6424e59d32c33ad184988016cceab15821a4b9991b"
 }

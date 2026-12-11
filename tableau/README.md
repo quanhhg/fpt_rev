@@ -44,8 +44,9 @@ and reporting-vintage/source notes are present without clipping.
 
 `reports/tableau_validation.json` records the checks and SHA-256 hashes of the
 verified workbook XML, CSV, native PDF and preview. `reports/build_manifest.json`
-reports whether those artifacts still match after a rebuild. ZIP timestamps do
-not enter this comparison.
+reports whether those artifacts still match after a rebuild. Dashboard CSV values
+are compared to nine decimal places when the byte hashes differ. ZIP timestamps
+do not enter this comparison.
 
 ## Rebuild and export again
 
