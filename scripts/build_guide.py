@@ -4,6 +4,7 @@ from xml.sax.saxutils import escape
 import json
 import os
 from tableau_status import native_export_status
+from guide_interview import append_interview
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -296,6 +297,8 @@ def build():
         ['Revenue, excluding 2025','8 marks; sum 15,318 VND billion. Reset to All before export.'],
         ['Growth / margin / forecast','8 / 12 / 6 marks. Revenue filtering does not change their context.'],
         ['PDF inspection','One landscape page; complete chart titles, full Actual / Baseline / Selected legend and source notes.']],[.4,.6])
+
+    append_interview(results, p, title, table, code, step)
 
     out = ROOT/'reports/FPT_project_guide.pdf'
     out.parent.mkdir(parents=True,exist_ok=True)

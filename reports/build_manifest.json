@@ -1,12 +1,13 @@
 {
   "raw_sha256": "71332837ddda5c2bd4118a45e9b022c5f2e303dbffb1506147df424495198730",
   "elapsed_seconds": 4.521,
-  "guide_pages": 17,
+  "guide_pages": 26,
   "notebook_executed": true,
   "native_tableau_export": {
     "current": true,
     "verified_on": "2026-12-10",
     "mismatched_files": [],
     "reason": "Native export matches the checked workbook and data"
-  }
+  },
+  "guide_updated_on": "2026-12-11"
 }
