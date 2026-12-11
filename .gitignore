@@ -5,4 +5,9 @@ __pycache__/
 work/
 *.log
 *.twbr
+
+# Track only the public report and dashboard exports.
 *.[pP][dD][fF]
+!/reports/FPT_project_report.pdf
+!/reports/FPT_dashboard.pdf
+!/reports/FPT_dashboard_portable.pdf

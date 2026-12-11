@@ -11,6 +11,15 @@ import hashlib
 ROOT=Path(__file__).resolve().parent
 
 
+def count_pdf_pages(path, minimum_pages):
+    from pypdf import PdfReader
+
+    pages = PdfReader(path).pages
+    if len(pages) < minimum_pages or not all(page.extract_text().strip() for page in pages):
+        raise ValueError(f'{path.name} contains missing or empty pages')
+    return len(pages)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--skip-notebook',action='store_true',help='Build charts without executing the notebook')
@@ -25,21 +34,19 @@ def main():
         charts()
     else:
         subprocess.run([sys.executable,str(ROOT/'scripts/eda.py')],check=True,cwd=ROOT)
-    for script in ['dashboard.py','build_guide.py']:
+    for script in ['dashboard.py', 'build_report.py', 'build_guide.py']:
         subprocess.run([sys.executable,str(ROOT/'scripts'/script)],check=True,cwd=ROOT)
-    from pypdf import PdfReader
-    guide=ROOT/'reports/FPT_project_guide.pdf'
-    reader=PdfReader(guide)
-    if len(reader.pages)<5 or not all(page.extract_text().strip() for page in reader.pages):
-        raise ValueError('Guide contains missing or empty pages')
+    guide_pages = count_pdf_pages(ROOT / 'reports/FPT_project_guide.pdf', minimum_pages=5)
+    report_pages = count_pdf_pages(ROOT / 'reports/FPT_project_report.pdf', minimum_pages=5)
     sources=ROOT/'data/raw/disclosures.csv'
     manifest={'raw_sha256':hashlib.sha256(sources.read_bytes()).hexdigest(),
               'elapsed_seconds':round(time.perf_counter()-started,3),
-              'guide_pages':len(reader.pages),'notebook_executed':not args.skip_notebook}
+              'guide_pages':guide_pages, 'report_pages':report_pages,
+              'notebook_executed':not args.skip_notebook}
     from scripts.tableau_status import native_export_status
     manifest['native_tableau_export'] = native_export_status(ROOT)
     (ROOT/'reports/build_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    print('Analysis, figures, Tableau package and guide rebuilt. See reports/ and tableau/.')
+    print('Analysis, figures, Tableau package, report and guide rebuilt. See reports/ and tableau/.')
 
 
 if __name__=='__main__':

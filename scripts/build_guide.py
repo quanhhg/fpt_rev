@@ -262,7 +262,7 @@ def build():
         ['Revenue and margin recovery differ','Review project gross margins, mix and investment costs with finance and business-unit leaders.','A cost reconciliation identifies whether pressure is planned investment, pricing or execution.'],
         ['Forecast evidence is limited','Track a simple seasonal benchmark and record each future forecast before the outcome arrives.','Repeated gains across independent periods would justify a more elaborate model.']],[.29,.36,.35])
     p('Maintenance sequence', 'GuideH2')
-    p('Add newly verified facts with source and publication dates. Review changed reporting definitions and revisions. Run the workflow and regression checks. Compare the updated findings, notebook and dashboard. Inspect every revised PDF page. Keep the PDFs as local outputs. Commit the relevant source, code and other project files.')
+    p('Add newly verified facts with source and publication dates. Review changed reporting definitions and revisions. Run the workflow and regression checks. Compare the updated findings, notebook and dashboard. Inspect every revised PDF page. Keep this guide local and commit the relevant code and public deliverables.')
     p('Sources and further reading', 'GuideH2')
     source('FPT investor relations and earnings reports','https://fpt.com/en/ir')
     source('FPT H1 2025 disclosure','https://fpt.com/en/news/fpt-recorded-profit-before-tax-of-vnd-6-166-billion-representing-year-on-year-growth-of-18-5')

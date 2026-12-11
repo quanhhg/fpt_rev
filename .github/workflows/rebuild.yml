@@ -18,6 +18,7 @@ jobs:
           name: fpt-revenue-deliverables
           path: |
             reports/
+            !reports/FPT_project_guide.pdf
             tableau/
             data/processed/
             notebooks/

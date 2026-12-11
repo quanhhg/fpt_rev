@@ -1,9 +1,9 @@
 # Tableau dashboard - native export verified
 
-`FPT_revenue.twbx` includes the CSV and four Tableau worksheets. To make a local
-native PDF, follow the export steps below. Running `python run.py` from the
-repository root generates `reports/FPT_project_guide.pdf` with detailed steps
-and a preview of the export verified on **10 December 2026**.
+`FPT_revenue.twbx` includes the CSV and four Tableau worksheets. The [Tableau
+Desktop PDF](../reports/FPT_dashboard.pdf) was verified on **10 December 2026**.
+The [Python dashboard PDF](../reports/FPT_dashboard_portable.pdf) is also
+available for printing. Open the workbook in Tableau Desktop to use its filters.
 
 ## Open and use
 
@@ -25,7 +25,8 @@ and a preview of the export verified on **10 December 2026**.
 **Baseline** is the same-quarter-last-year forecast. **Selected** is the growth
 adjustment selected using earlier validation origins. The two forecast lines
 nearly overlap because their estimates differ by only about 5-8 billion VND.
-The exact numbers are in the guide and `data/processed/forecasts.csv`.
+The exact numbers are in the [project report](../reports/FPT_project_report.pdf)
+and `data/processed/forecasts.csv`.
 
 ## Native checks completed
 
@@ -43,13 +44,12 @@ and reporting-vintage/source notes are present without clipping.
 
 `reports/tableau_validation.json` records the checks and SHA-256 hashes of the
 verified workbook XML, CSV, native PDF and preview. `reports/build_manifest.json`
-reports whether those artifacts still match after a rebuild. On a fresh clone,
-the manifest reports the native PDF as unavailable locally. ZIP timestamps do
+reports whether those artifacts still match after a rebuild. ZIP timestamps do
 not enter this comparison.
 
 ## Rebuild and export again
 
-`python run.py` rebuilds the analysis, CSV, workbook, Python dashboard and guide.
+`python run.py` rebuilds the analysis, CSV, workbook, Python dashboard and project report.
 It preserves the native PDF. A changed workbook or CSV requires a new native
 export and visual check; Python and GitHub Actions do not render Tableau Desktop.
 
